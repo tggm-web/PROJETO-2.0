@@ -1,0 +1,331 @@
+/*
+    MEU PRÓXIMO LIVRO
+    Folha de estilos externa: estilo.css
+
+    Identidade visual:
+    Verde-floresta: confiança, tranquilidade e harmonia.
+    Creme: fundo suave, inspirado nas páginas dos livros.
+    Terracota: destaque acolhedor para ações e botões.
+    Marrom-escuro: textos com contraste confortável.
+*/
+
+/* Importa a fonte Noto Sans para os textos da interface.
+   Georgia será utilizada nos títulos e no nome da loja. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap');
+
+/* 1. Variáveis: centralizam as cores e facilitam futuras alterações */
+:root {
+    --cor-principal: #254D3B;
+    --cor-principal-hover: #1B3B2D;
+    --cor-fundo: #F5F0E6;
+    --cor-cartao: #FFFCF6;
+    --cor-destaque: #A65E3F;
+    --cor-destaque-hover: #87482F;
+    --cor-texto: #302D29;
+    --cor-texto-suave: #716B63;
+    --cor-borda: #E5DCCF;
+
+    --fonte-titulos: Georgia, 'Times New Roman', serif;
+    --fonte-textos: 'Noto Sans', Arial, sans-serif;
+
+    --sombra-card: 0 5px 18px rgba(48, 45, 41, 0.08);
+}
+
+/* 2. Configurações gerais da página */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-textos);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Mantém imagens dentro dos limites de seus elementos */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 3. Cabeçalho e identificação da loja */
+.cabecalho {
+    width: 100%;
+    background-color: var(--cor-principal);
+    color: var(--cor-cartao);
+    padding: 1.25rem 5%;
+}
+
+.cabecalho-conteudo {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.identidade-loja {
+    min-width: 0;
+}
+
+.nome-loja {
+    margin: 0;
+    font-family: var(--fonte-titulos);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.slogan {
+    margin: 0.35rem 0 0;
+    color: #E7EDE8;
+    font-size: 0.9rem;
+}
+
+/* 4. Menu de navegação */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.link-menu {
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    color: var(--cor-cartao);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-menu:hover,
+.link-menu:focus-visible {
+    background-color: rgba(255, 255, 255, 0.14);
+    outline: none;
+}
+
+.link-ativo {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* 5. Área principal e apresentação da vitrine */
+.conteudo-principal {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3.5rem 5%;
+}
+
+.secao-vitrine {
+    width: 100%;
+}
+
+.cabecalho-vitrine {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.texto-destaque {
+    margin: 0 0 0.35rem;
+    color: var(--cor-destaque);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.titulo-vitrine {
+    margin: 0;
+    color: var(--cor-principal);
+    font-family: var(--fonte-titulos);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    line-height: 1.2;
+}
+
+.descricao-vitrine {
+    margin: 0.65rem 0 0;
+    color: var(--cor-texto-suave);
+    font-size: 1rem;
+}
+
+/* 6. Grade de produtos: adapta a quantidade de colunas ao espaço disponível */
+.vitrine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+/* 7. Cartão individual de cada livro */
+.produto-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(48, 45, 41, 0.13);
+}
+
+/* Área da imagem: mantém um espaço uniforme para as capas */
+.imagem-produto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 1.25rem;
+    background-color: #EEE8DC;
+}
+
+.imagem-produto img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+/* 8. Informações de cada livro */
+.informacoes-produto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+}
+
+.nome-produto {
+    margin: 0 0 0.8rem;
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulos);
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.preco-produto {
+    margin: auto 0 1rem;
+    color: var(--cor-principal);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* 9. Botão de ação: terracota para chamar atenção sem dominar a página */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border-radius: 7px;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.botao:hover,
+.botao:focus-visible {
+    background-color: var(--cor-destaque-hover);
+    outline: 3px solid rgba(166, 94, 63, 0.22);
+    outline-offset: 2px;
+}
+
+/* 10. Rodapé */
+.rodape {
+    width: 100%;
+    margin-top: auto;
+    padding: 1.25rem 5%;
+    background-color: var(--cor-principal);
+    color: #E7EDE8;
+    text-align: center;
+}
+
+.texto-rodape {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* 11. Ajustes para tablets e celulares */
+@media (max-width: 700px) {
+    .cabecalho-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-principal {
+        width: 100%;
+    }
+
+    .link-menu {
+        text-align: center;
+    }
+
+    .conteudo-principal {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .vitrine {
+        gap: 1.25rem;
+    }
+}
+
+/* Em telas menores, reduz um pouco os espaços e as imagens */
+@media (max-width: 420px) {
+    .cabecalho {
+        padding: 1.1rem 5%;
+    }
+
+    .slogan {
+        font-size: 0.82rem;
+    }
+
+    .imagem-produto {
+        min-height: 240px;
+    }
+
+    .imagem-produto img {
+        height: 215px;
+    }
+
+    .informacoes-produto {
+        padding: 1rem;
+    }
+}
+
+/* Respeita usuários que preferem movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

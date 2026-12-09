@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ produto.nome }} - Meu próximo livro</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+    <style>
+        .produto-detalhe img {
+            width: 280px;
+            height: 420px;
+            object-fit: contain;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: block;
+            margin: 0 auto 1.5rem auto;
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <div class="identidade-loja">
+                <h1 class="nome-loja">Meu próximo livro</h1>
+                <p class="slogan">Porque sempre existe espaço para mais uma história</p>
+            </div>
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a class="link-menu" href="{% url 'loja:index' %}">Início</a>
+                <a class="link-menu" href="{% url 'loja:carrinho' %}">Carrinho</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+        <div class="produto-detalhe">
+            <img src="{% static produto.imagem %}" alt="Foto do {{ produto.nome }}">
+            <h2>{{ produto.nome }}</h2>
+            <p>{{ produto.descricao }}</p>
+            <p><strong>R$ {{ produto.preco }}</strong></p>
+
+            <form method="post" action="{% url 'loja:adicionar' produto.id %}">
+                {% csrf_token %}
+                <button type="submit" class="botao">Adicionar ao carrinho</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p class="texto-rodape">© 2026 Meu próximo livro — Desenvolvido por Thays Gabriela</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+var ftGUID_9270594="69132F1FC7223C";
+var ftConfID_9270594="0";
+var ftParams_9270594="ftOBA=1&ft_domain=favicon.io&ft_ifb=1&ft_agentEnv=0&ft_referrer=https://favicon.io/emoji-favicons/&gdpr=0&us_privacy=${US_PRIVACY}&ft_partnerimpid=ABAjH0iXALzcnaRaB4eCVbvBfksK&ft_custom=ABAjH0iXALzcnaRaB4eCVbvBfksK&site_url=https://favicon.io/emoji-favicons/&pub_id=1&sup_platform=1&cachebuster=336748.0966784917";
+var ftKeyword_9270594="";
+var ftCustom_9270594="ABAjH0iXALzcnaRaB4eCVbvBfksK";
+var ftSection_9270594="";
+var ftSegment_9270594="";
+var ftSegmentList_9270594=[];
+var ftRuleMatch_9270594="0";
+var ftTimestamp_9270594="1796483932";
+var ftGeoC2_9270594="br";
+var ftGeoState_9270594="pe";
+var ftGeoCity_9270594="palmares";
+var ftISP_9270594="torpedolink telecom";
+var ftSpeed_9270594="broadband";
+var ftConnType_9270594="wifi";
+var ftDMA_9270594="76068";
+var ftMetro_9270594="76068";
+var ftLong_9270594="-35.59";
+var ftLat_9270594="-8.68";
+var ftPostal_9270594="55540-970";
+var ftTimeZone_9270594="-300";
+var ftMobileCarrier_9270594="";
+var ftImp9270594 = {};
+ftImp9270594.privacy = "x";
+ftImp9270594.guidAge = "0";
+ftImp9270594.impID = "BA7DC98A-7C0B-FCEB-FED8-DC63D99785BB";
+ftImp9270594.duid = "FT:69132F1FC7223C";
+
+ftImp9270594.ft_tpplid = "";
+ftImp9270594.ft_c = {};
+ftImp9270594.gdpr = "0";
+ftImp9270594.gdpr_consent = "";
+ftImp9270594.gdpr_pd = "";
+ftImp9270594.oob_consent = "";
+ftImp9270594.gdprStoredConsent = "";
+ftImp9270594.us_privacy = "!!US_PRIVACY!";
+ftImp9270594.gpc = "";
+
+ftImp9270594.jsAppend = "1";
+var ftCreativeId_9270594 = "6568223";
+(function(){var tag=document.getElementById("ft_servedby_9270594")||function(s){return s[s.length-1]}(document.getElementsByTagName("script")),js=document.createElement("script");js.src="https://ajs-assets.ftstatic.com/ftUtils.js";js.id="ftscript_m9270594";js.setAttribute("name","ftscript_m9270594");tag.parentNode.insertBefore(js,tag)})();window.fTChecker=window.fTChecker||function(id){if(!id)return false;id=""+id;if(window.hasOwnProperty("ftUtils")){window["ft"+id]=Object.assign({},window.ftUtils.common);window["ft"+id].getBannerConfig(id)}else(function(id){window.setTimeout(function(){window.fTChecker(id)},50)})(id)};window.fTChecker("9270594");
+

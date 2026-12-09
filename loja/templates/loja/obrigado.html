@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título que aparece na aba do navegador -->
+    <title>Obrigado pela compra - Meu próximo livro</title>
+
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+</head>
+
+<body>
+    <!-- Cabeçalho principal da loja (mesmo de todas as páginas) -->
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <div class="identidade-loja">
+                <h1 class="nome-loja">Meu próximo livro</h1>
+                <p class="slogan">Porque sempre existe espaço para mais uma história</p>
+            </div>
+
+            <!-- Menu de navegação principal -->
+            <nav class="menu-principal" aria-label="Menu principal">
+                <a class="link-menu" href="{% url 'loja:index' %}">Início</a>
+                <a class="link-menu" href="{% url 'loja:carrinho' %}">Carrinho</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal da página de agradecimento -->
+    <main class="conteudo-principal">
+        <h2>Obrigada, {{ nome }}!</h2>
+        <p>Recebemos o seu pedido e vamos seguir com a venda pelo WhatsApp que você informou: <strong>{{ whatsapp }}</strong>.</p>
+        <a class="botao" href="{% url 'loja:index' %}">Voltar para a loja</a>
+    </main>
+
+    <!-- Rodapé da loja -->
+    <footer class="rodape">
+        <p class="texto-rodape">© 2026 Meu próximo livro — Desenvolvido por Thays Gabriela</p>
+    </footer>
+</body>
+</html>
